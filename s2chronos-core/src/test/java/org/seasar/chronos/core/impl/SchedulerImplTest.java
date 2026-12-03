@@ -21,7 +21,13 @@ public class SchedulerImplTest implements
 	public void testStart() {
 		this.scheduler.addListener(this);
 		this.scheduler.start();
-		this.scheduler.join();
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		} finally {
+			this.scheduler.shutdown();
+		}
 	}
 //
 //	public void testAddTask() {

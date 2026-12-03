@@ -13,6 +13,7 @@ jobs:
   build:
     name: Build with JDK ${{ matrix.java }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -31,4 +32,7 @@ jobs:
 
       - name: Build and test S2Chronos
         working-directory: s2chronos-project
-        run: mvn -B clean install
+        run: >
+          mvn -B -ntp clean install
+          -Dmaven.wagon.http.retryHandler.count=5
+          -Dmaven.wagon.httpconnectionManager.ttlSeconds=180
